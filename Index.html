@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cruz Roja - Juego de Seguridad en Casa</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Pantalla de Inicio -->
+    <div id="startScreen" class="start-screen">
+        <div class="start-content">
+            <img src="EMBLEMAS - LOCAL 1.png" alt="Cruz Roja Mexicana" class="start-logo">
+            <h1 class="start-title">Juego de Seguridad en Casa</h1>
+            <button class="btn-start" onclick="startGame()">
+                <span class="btn-icon">🎮</span>
+                Iniciar Juego
+            </button>
+            <div class="start-instructions">
+                <h3>📋 Instrucciones</h3>
+                <p><strong>Opción 1:</strong> Arrastra los iconos de seguridad a los lugares correctos en cada
+                    habitación.</p>
+                <p><strong>Opción 2:</strong> Haz click en un icono para seleccionarlo (brillará) y luego click en una
+                    habitación para colocarlo.</p>
+                <p>¡Gana estrellas por cada respuesta correcta!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header del Juego -->
+    <header id="gameHeader">
+        <div class="header-content">
+            <img src="EMBLEMAS - LOCAL 1.png" alt="Cruz Roja Mexicana - Juego de Seguridad en Casa" class="logo-image">
+        </div>
+        <div class="header-right">
+            <div class="stars-container" id="starsContainer">
+                <span class="star empty">★</span>
+                <span class="star empty">★</span>
+                <span class="star empty">★</span>
+            </div>
+            <button class="btn-restart-header" onclick="restartGame()">
+                🔄 Reiniciar
+            </button>
+        </div>
+    </header>
+
+    <main id="gameMain">
+        <div class="game-container">
+            <section class="croquis-section">
+                <h3 style="color: var(--cruz-roja-red); margin-top: 0;">🏠 Croquis de la Casa</h3>
+
+                <div class="croquis-container">
+                    <div class="room" id="room-dormitorio" data-correct-items="item-herramientas">
+                        <div class="room-drop-zone"></div>
+                        <div class="room-image" style="background-image: url('cuarto.png');">
+                            <span class="room-label dormitorio-label">DORMITORIO</span>
+                        </div>
+                    </div>
+
+                    <div class="room" id="room-cocina" data-correct-items="item-extintor,item-detector">
+                        <div class="room-drop-zone"></div>
+                        <div class="room-image" style="background-image: url('cocina.png');">
+                            <span class="room-label cocina-label">COCINA</span>
+                        </div>
+                    </div>
+
+                    <div class="room" id="room-banio" data-correct-items="item-valvula,item-botiquin">
+                        <div class="room-drop-zone"></div>
+                        <div class="room-image" style="background-image: url('baño.png');">
+                            <span class="room-label banio-label">BAÑO</span>
+                        </div>
+                    </div>
+
+                    <div class="room" id="room-sala" data-correct-items="item-punto,item-riesgo,item-ruta">
+                        <div class="room-drop-zone"></div>
+                        <div class="room-image" style="background-image: url('sala.png');">
+                            <span class="room-label sala-label">SALA</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sidebar-section">
+                <h3 style="color: var(--cruz-roja-red); margin-top: 0;">⚠️ Elementos de Seguridad</h3>
+
+                <div class="sidebar-grid">
+                    <div class="draggable-item" draggable="true" id="item-extintor">
+                        <div class="item-icon">🧯</div>
+                        <span class="item-label">Extintor</span>
+                    </div>
+
+                    <div class="draggable-item" draggable="true" id="item-botiquin">
+                        <div class="item-icon">🩹</div>
+                        <span class="item-label">Botiquín Primeros Auxilios</span>
+                    </div>
+
+                    <div class="draggable-item" draggable="true" id="item-ruta">
+                        <div class="item-icon">➡</div>
+                        <span class="item-label">Ruta de Evacuación</span>
+                    </div>
+
+                    <div class="draggable-item" draggable="true" id="item-punto">
+                        <div class="item-icon">🎯</div>
+                        <span class="item-label">Punto de Reunión</span>
+                    </div>
+
+                    <div class="draggable-item" draggable="true" id="item-herramientas">
+                        <div class="item-icon">🛠️</div>
+                        <span class="item-label">Herramientas Emergencia</span>
+                    </div>
+
+                    <div class="draggable-item" draggable="true" id="item-valvula">
+                        <div class="item-icon">🚰</div>
+                        <span class="item-label">Válvula de Agua/Gas</span>
+                    </div>
+
+                    <div class="draggable-item" draggable="true" id="item-riesgo">
+                        <div class="item-icon">⚠️</div>
+                        <span class="item-label">Zona de Riesgo</span>
+                    </div>
+
+                    <div class="draggable-item" draggable="true" id="item-detector">
+                        <div class="item-icon">🚨</div>
+                        <span class="item-label">Detector de Humo</span>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Sección de la Mascota (Derecha) -->
+            <section class="mascot-section">
+                <h3 style="color: var(--cruz-roja-red); margin-top: 0;">🎭 Ayudante</h3>
+                <div class="mascot-feedback-container" id="mascotFeedbackArea">
+                    <div class="mascot-dialog" id="mascotDialog"></div>
+                    <img src="" alt="Reacción personaje" class="mascot-image" id="mascotImage">
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div class="final-screen" id="finalScreen">
+        <div class="final-content">
+            <h2>¡Juego Completado!</h2>
+            <div class="final-average" id="finalAverage">0%</div>
+            <div class="final-stats">
+                <span class="stat-correct" id="statCorrect">Correctas: 0</span> |
+                <span class="stat-incorrect" id="statIncorrect">Incorrectas: 0</span>
+            </div>
+            <div class="final-score" id="finalScore">Puntuación: 0</div>
+            <button class="btn-restart" onclick="restartGame()">Reiniciar Juego</button>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
