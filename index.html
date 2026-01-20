@@ -1,0 +1,606 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mochila de Emergencia - Cruz Roja Mexicana</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="container">
+    <!-- Navegación -->
+    <div class="screen-navigation">
+      <h1 class="screen-title">Mochila de Emergencia - Cruz Roja Mexicana</h1>
+      <div class="nav-buttons">
+        <button class="nav-btn active" data-screen="home">1. Inicio</button>
+        <button class="nav-btn" data-screen="instructions">2. Instrucciones</button>
+        <button class="nav-btn" data-screen="game">3. Juego</button>
+        <button class="nav-btn" data-screen="results">4. Resultados</button>
+      </div>
+    </div>
+
+    <!-- Pantalla 1: Inicio -->
+    <div id="screen-home" class="screen active">
+      <div class="cruz-roja-header">
+        <div class="logo-container">
+          <img src="images/logo.png" alt="Cruz Roja Mexicana" class="logo-img">
+        </div>
+        <div class="header-right">
+          <img src="images/LogoPNRRDa.jpg" alt="Reducción de Riesgos de Desastre" class="header-right-img">
+        </div>
+      </div>
+
+      <div class="main-content">
+        <div class="content-left">
+          <div class="badge">JUEGO EDUCATIVO</div>
+          <h1>Mochila de Emergencia</h1>
+          <p>Aprende qué ítems son esenciales para estar preparado ante una emergencia</p>
+
+          <div class="features">
+            <div class="feature"><span class="feature-icon">⏱️</span><span class="feature-text">20 segundos</span></div>
+            <div class="feature"><span class="feature-icon">⚖️</span><span class="feature-text">Máx. 8kg</span></div>
+            <div class="feature"><span class="feature-icon">📦</span><span class="feature-text">12 ítems</span></div>
+          </div>
+
+          <button id="start-from-home" class="start-button">
+            Comenzar juego <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+
+        <div class="visual-container">
+          <div class="mochila-visual">🎒</div>
+          <div class="floating-item">💧</div>
+          <div class="floating-item">🏥</div>
+          <div class="floating-item">🔦</div>
+        </div>
+      </div>
+
+      <div class="footer">www.cruzrojamexicana.org.mx</div>
+    </div>
+
+    <!-- Pantalla 2: Instrucciones -->
+    <div id="screen-instructions" class="screen">
+      <div class="instructions-header">
+        <h2>Cómo jugar</h2>
+        <p>Arrastra (o da click) en los ítems para agregarlos a la mochila. Evita errores para no perder vidas.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-header">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h3>Selecciona ítems</h3>
+              <p>Arrastra o da click en ítems para agregarlos.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h3>Controla el peso</h3>
+              <p>Si pasas de <span class="highlight">8kg</span>, pierdes vida y no se agrega.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h3>Tiempo límite</h3>
+              <p>Tienes <span class="highlight">20 segundos</span>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h3>Penalizaciones</h3>
+              <p>Ítems no esenciales y faltantes restan vidas al verificar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button id="start-challenge" class="instructions-button">Iniciar desafío</button>
+    </div>
+
+    <!-- Pantalla 3: Juego -->
+    <div id="screen-game" class="screen">
+      <div class="game-header">
+        <div class="game-logo">
+          <img src="images/logo.png" alt="Cruz Roja Mexicana" class="game-logo-img">
+          <div class="game-logo-text">
+            <h3>Mochila de Emergencia</h3>
+            <p>Cruz Roja Mexicana</p>
+          </div>
+        </div>
+
+        <div class="game-stats">
+          <div class="stat-item">
+            <div class="stat-label">Puntos</div>
+            <div class="stat-value" id="points">0</div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-label">Tiempo</div>
+            <div class="stat-value time" id="timer">0:20</div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-label">Vidas</div>
+            <div class="lives-container" id="lives"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="weight-container">
+        <div class="weight-header">
+          <div class="weight-title">Peso de la mochila</div>
+          <div class="weight-value" id="weightText">0.0kg / 8.0kg</div>
+        </div>
+        <div class="weight-bar">
+          <div class="weight-progress" id="weightProgress" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="game-main">
+        <div class="items-section">
+          <div class="section-header">
+            <h3 class="section-title">Ítems disponibles</h3>
+            <p class="section-subtitle">Arrastra o da click</p>
+          </div>
+
+          <div class="items-grid" id="itemsGrid">
+            <!-- Esenciales -->
+            <div class="item-card" draggable="true" data-id="1" data-weight="2.0" data-essential="true">
+              <div class="item-emoji">💧</div><div class="item-name">Agua</div><div class="item-weight">2.0kg</div>
+            </div>
+            <div class="item-card" draggable="true" data-id="2" data-weight="1.2" data-essential="true">
+              <div class="item-emoji">🏥</div><div class="item-name">Botiquín</div><div class="item-weight">1.2kg</div>
+            </div>
+            <div class="item-card" draggable="true" data-id="3" data-weight="0.4" data-essential="true">
+              <div class="item-emoji">🔦</div><div class="item-name">Linterna</div><div class="item-weight">0.4kg</div>
+            </div>
+            <div class="item-card" draggable="true" data-id="4" data-weight="1.3" data-essential="true">
+              <div class="item-emoji">🥫</div><div class="item-name">Comida</div><div class="item-weight">1.3kg</div>
+            </div>
+            <div class="item-card" draggable="true" data-id="5" data-weight="0.6" data-essential="true">
+              <div class="item-emoji">📻</div><div class="item-name">Radio</div><div class="item-weight">0.6kg</div>
+            </div>
+            <div class="item-card" draggable="true" data-id="6" data-weight="0.3" data-essential="true">
+              <div class="item-emoji">🔋</div><div class="item-name">Pilas</div><div class="item-weight">0.3kg</div>
+            </div>
+            <div class="item-card" draggable="true" data-id="7" data-weight="0.1" data-essential="true">
+              <div class="item-emoji">😷</div><div class="item-name">Mascarilla</div><div class="item-weight">0.1kg</div>
+            </div>
+            <div class="item-card" draggable="true" data-id="8" data-weight="0.4" data-essential="true">
+              <div class="item-emoji">🧤</div><div class="item-name">Guantes</div><div class="item-weight">0.4kg</div>
+            </div>
+
+            <!-- No esenciales -->
+            <div class="item-card" draggable="true" data-id="9" data-weight="0.9" data-essential="false">
+              <div class="item-emoji">🎮</div><div class="item-name">Videojuego</div><div class="item-weight">0.9kg</div>
+            </div>
+            <div class="item-card" draggable="true" data-id="10" data-weight="0.5" data-essential="false">
+              <div class="item-emoji">🍫</div><div class="item-name">Dulces</div><div class="item-weight">0.5kg</div>
+            </div>
+            <div class="item-card" draggable="true" data-id="11" data-weight="0.7" data-essential="false">
+              <div class="item-emoji">🧸</div><div class="item-name">Peluche</div><div class="item-weight">0.7kg</div>
+            </div>
+            <div class="item-card" draggable="true" data-id="12" data-weight="1.0" data-essential="false">
+              <div class="item-emoji">🎨</div><div class="item-name">Pintura</div><div class="item-weight">1.0kg</div>
+            </div>
+          </div>
+
+          <button id="verify-backpack" class="verify-button">Verificar mochila</button>
+        </div>
+
+        <!-- PANEL TU MOCHILA divertido -->
+        <div class="backpack-section fun-pack" id="backpack-dropzone">
+          <div class="backpack-top fun-pack__top">
+            <div class="pack-badge">
+              <span class="pack-badge__emoji">🎒</span>
+            </div>
+
+            <div class="backpack-meta">
+              <div class="backpack-title">Tu mochila</div>
+
+              <div class="pack-chips">
+                <span class="chip" id="chipCount">0 ítems</span>
+                <span class="chip chip--soft" id="chipWeight">0.0 kg</span>
+              </div>
+
+              <div class="pack-meter" aria-label="Progreso de peso">
+                <div class="pack-meter__bar" id="packMeterBar" style="width:0%"></div>
+              </div>
+
+              <div class="backpack-stats" id="backpack-stats">0 ítems • 0.0kg</div>
+            </div>
+          </div>
+
+          <div class="backpack-items fun-pack__items" id="backpack-items"></div>
+
+          <div class="backpack-footer fun-pack__footer">
+            <div class="hint" id="hint">Arrastra o da click en los ítems para agregarlos.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pantalla 4: Resultados -->
+    <div id="screen-results" class="screen">
+      <div class="results-trophy">🏆</div>
+      <h2 class="results-title" id="resultTitle">Resultado</h2>
+      <p class="results-subtitle" id="resultSubtitle">—</p>
+
+      <div class="results-stats">
+        <div class="result-stat">
+          <div class="result-value" id="finalPoints">0</div>
+          <div class="result-label">Puntos</div>
+        </div>
+        <div class="result-stat">
+          <div class="result-value" id="finalCorrect">0/8</div>
+          <div class="result-label">Esenciales correctos</div>
+        </div>
+        <div class="result-stat">
+          <div class="result-value" id="finalStars">⭐</div>
+          <div class="result-label">Estrellas</div>
+        </div>
+      </div>
+
+      <div class="key-points">
+        <h3><span>💡</span> Puntos clave</h3>
+        <ul>
+          <li>Prioriza agua, botiquín, luz y comunicación.</li>
+          <li>Evita meter cosas que no ayudan (peso extra).</li>
+          <li>Al verificar se penaliza si faltan esenciales o sobran no esenciales.</li>
+        </ul>
+      </div>
+
+      <button id="play-again" class="play-again-button">Jugar de nuevo</button>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const navButtons = document.querySelectorAll('.nav-btn');
+      const screens = document.querySelectorAll('.screen');
+
+      const btnHome = document.getElementById('start-from-home');
+      const btnStart = document.getElementById('start-challenge');
+      const btnVerify = document.getElementById('verify-backpack');
+      const btnAgain = document.getElementById('play-again');
+
+      const items = document.querySelectorAll('.item-card');
+      const backpackDrop = document.getElementById('backpack-dropzone');
+      const backpackItemsEl = document.getElementById('backpack-items');
+      const hintEl = document.getElementById('hint');
+
+      const backpackStatsEl = document.getElementById('backpack-stats');
+      const weightTextEl = document.getElementById('weightText');
+      const weightProgressEl = document.getElementById('weightProgress');
+      const timerEl = document.getElementById('timer');
+      const pointsEl = document.getElementById('points');
+      const livesEl = document.getElementById('lives');
+
+      const resultTitle = document.getElementById('resultTitle');
+      const resultSubtitle = document.getElementById('resultSubtitle');
+      const finalPoints = document.getElementById('finalPoints');
+      const finalCorrect = document.getElementById('finalCorrect');
+      const finalStars = document.getElementById('finalStars');
+
+      const MAX_WEIGHT = 8.0;
+      const MAX_ITEMS = 12;
+      const TIME_LIMIT = 20;
+      const MAX_LIVES = 3;
+      const ESSENTIAL_TOTAL = 8;
+
+      let currentWeight = 0;
+      let itemCount = 0;
+      let points = 0;
+      let lives = MAX_LIVES;
+      let timeLeft = TIME_LIMIT;
+      let timerInterval = null;
+      let gameRunning = false;
+
+      const selectedIds = new Set();
+      let draggedId = null;
+
+      function showScreen(screenId){
+        navButtons.forEach(b => b.classList.remove('active'));
+        screens.forEach(s => s.classList.remove('active'));
+        document.querySelector(`.nav-btn[data-screen="${screenId}"]`).classList.add('active');
+        document.getElementById(`screen-${screenId}`).classList.add('active');
+      }
+
+      navButtons.forEach(btn => btn.addEventListener('click', () => showScreen(btn.dataset.screen)));
+      btnHome.addEventListener('click', () => showScreen('instructions'));
+      btnStart.addEventListener('click', () => { showScreen('game'); startGame(); });
+
+      // Jugar de nuevo -> regresa al juego y reinicia
+      btnAgain.addEventListener('click', () => {
+        showScreen('game');
+        startGame();
+      });
+
+      function updateWeightUI(){
+        backpackStatsEl.textContent = `${itemCount} ítems • ${currentWeight.toFixed(1)}kg`;
+        weightTextEl.textContent = `${currentWeight.toFixed(1)}kg / ${MAX_WEIGHT.toFixed(1)}kg`;
+        const pct = Math.min(100, (currentWeight / MAX_WEIGHT) * 100);
+        weightProgressEl.style.width = `${pct}%`;
+        hintEl.style.display = itemCount === 0 ? 'block' : 'none';
+
+        // chips + barra del panel
+        const chipCount = document.getElementById('chipCount');
+        const chipWeight = document.getElementById('chipWeight');
+        const packMeterBar = document.getElementById('packMeterBar');
+        if(chipCount) chipCount.textContent = `${itemCount} ítems`;
+        if(chipWeight) chipWeight.textContent = `${currentWeight.toFixed(1)} kg`;
+        if(packMeterBar) packMeterBar.style.width = `${pct}%`;
+      }
+
+      function updateLivesUI(){
+        livesEl.innerHTML = '';
+        for(let i=0;i<MAX_LIVES;i++){
+          const span = document.createElement('span');
+          span.className = 'life';
+          span.textContent = '❤️';
+          if(i >= lives) span.classList.add('lost');
+          livesEl.appendChild(span);
+        }
+      }
+
+      function updatePointsUI(){ pointsEl.textContent = points; }
+      function formatTime(sec){ return `0:${String(Math.max(0, sec)).padStart(2,'0')}`; }
+      function updateTimerUI(){ timerEl.textContent = formatTime(timeLeft); }
+
+      function flashZone(cls){
+        backpackDrop.classList.add(cls);
+        setTimeout(() => backpackDrop.classList.remove(cls), 250);
+      }
+
+      function loseLives(amount, reason){
+        lives -= amount;
+        if(lives < 0) lives = 0;
+        updateLivesUI();
+        flashZone('drop-error');
+        if(lives <= 0){
+          endGame(false, reason || 'Te quedaste sin vidas');
+        }
+      }
+
+      function startTimer(){
+        clearInterval(timerInterval);
+        timeLeft = TIME_LIMIT;
+        updateTimerUI();
+        timerInterval = setInterval(() => {
+          if(!gameRunning) return;
+          timeLeft--;
+          updateTimerUI();
+          if(timeLeft <= 0){
+            endGame(true, 'Se acabó el tiempo');
+          }
+        }, 1000);
+      }
+
+      function startGame(){
+        resetGame();
+        gameRunning = true;
+        startTimer();
+      }
+
+      function resetGame(){
+        clearInterval(timerInterval);
+        timerInterval = null;
+
+        gameRunning = false;
+        currentWeight = 0;
+        itemCount = 0;
+        points = 0;
+        lives = MAX_LIVES;
+        timeLeft = TIME_LIMIT;
+
+        selectedIds.clear();
+        backpackItemsEl.innerHTML = '';
+
+        updateWeightUI();
+        updateLivesUI();
+        updatePointsUI();
+        updateTimerUI();
+      }
+
+      function addBackpackItem({id, emoji, name, weight, essential}){
+        const row = document.createElement('div');
+        row.className = 'backpack-item';
+        row.dataset.id = id;
+        row.dataset.essential = essential ? 'true' : 'false';
+
+        row.innerHTML = `
+          <div class="item-left">
+            <div class="item-emoji small">${emoji}</div>
+            <div class="item-details">
+              <h4>${name}</h4>
+              <p>${weight.toFixed(1)}kg</p>
+            </div>
+          </div>
+          <button class="remove-item" aria-label="Quitar item">×</button>
+        `;
+
+        row.querySelector('.remove-item').addEventListener('click', () => {
+          if(!gameRunning) return;
+          selectedIds.delete(String(id));
+          backpackItemsEl.removeChild(row);
+          currentWeight -= weight;
+          itemCount--;
+          points = Math.max(0, points - 5);
+          updateWeightUI();
+          updatePointsUI();
+        });
+
+        backpackItemsEl.appendChild(row);
+      }
+
+      function tryAddItemFromCard(card){
+        if(!gameRunning) return;
+
+        const id = card.dataset.id;
+
+        if(selectedIds.has(String(id))){
+          loseLives(1, 'Ítem repetido');
+          return;
+        }
+
+        if(itemCount >= MAX_ITEMS){
+          loseLives(1, 'Mochila llena');
+          return;
+        }
+
+        const weight = parseFloat(card.dataset.weight);
+        const essential = card.dataset.essential === 'true';
+        const emoji = card.querySelector('.item-emoji').textContent.trim();
+        const name = card.querySelector('.item-name').textContent.trim();
+
+        if(currentWeight + weight > MAX_WEIGHT){
+          loseLives(1, 'Excediste el peso máximo');
+          return;
+        }
+
+        selectedIds.add(String(id));
+        currentWeight += weight;
+        itemCount++;
+
+        points += essential ? 25 : 5;
+
+        addBackpackItem({id, emoji, name, weight, essential});
+        updateWeightUI();
+        updatePointsUI();
+        flashZone('drop-success');
+
+        if(!essential){
+          loseLives(1, 'Agregaste un ítem NO esencial');
+        }
+      }
+
+      // Click para agregar
+      items.forEach(card => card.addEventListener('click', () => tryAddItemFromCard(card)));
+
+      // Drag & drop
+      items.forEach(card => {
+        card.addEventListener('dragstart', (e) => {
+          if(!gameRunning){ e.preventDefault(); return; }
+          draggedId = card.dataset.id;
+          card.classList.add('dragging');
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', draggedId);
+        });
+
+        card.addEventListener('dragend', () => {
+          draggedId = null;
+          card.classList.remove('dragging');
+        });
+      });
+
+      backpackDrop.addEventListener('dragover', (e) => {
+        if(!gameRunning) return;
+        e.preventDefault();
+        backpackDrop.classList.add('drop-active');
+      });
+
+      backpackDrop.addEventListener('dragleave', () => {
+        backpackDrop.classList.remove('drop-active');
+      });
+
+      backpackDrop.addEventListener('drop', (e) => {
+        if(!gameRunning) return;
+        e.preventDefault();
+        backpackDrop.classList.remove('drop-active');
+
+        const id = e.dataTransfer.getData('text/plain') || draggedId;
+        if(!id) return;
+
+        const card = document.querySelector(`.item-card[data-id="${id}"]`);
+        if(!card) return;
+
+        tryAddItemFromCard(card);
+      });
+
+      btnVerify.addEventListener('click', () => {
+        if(!gameRunning) return;
+
+        const essentialSelected = countEssentialsSelected();
+        const nonEssentialSelected = countNonEssentialsSelected();
+        const missingEssentials = Math.max(0, ESSENTIAL_TOTAL - essentialSelected);
+
+        const penalties = missingEssentials + nonEssentialSelected;
+
+        if(penalties > 0){
+          loseLives(penalties, 'Penalización por verificación');
+          if(lives <= 0) return;
+        }
+
+        endGame(true, 'Verificaste la mochila');
+      });
+
+      function countEssentialsSelected(){
+        let c = 0;
+        selectedIds.forEach(id => {
+          const card = document.querySelector(`.item-card[data-id="${id}"]`);
+          if(card && card.dataset.essential === 'true') c++;
+        });
+        return c;
+      }
+
+      function countNonEssentialsSelected(){
+        let c = 0;
+        selectedIds.forEach(id => {
+          const card = document.querySelector(`.item-card[data-id="${id}"]`);
+          if(card && card.dataset.essential === 'false') c++;
+        });
+        return c;
+      }
+
+      function endGame(endedNormally, reason){
+        gameRunning = false;
+        clearInterval(timerInterval);
+
+        const essentialSelected = countEssentialsSelected();
+        const nonEssentialSelected = countNonEssentialsSelected();
+
+        let stars = '⭐';
+        if(essentialSelected >= 6) stars = '⭐⭐';
+        if(essentialSelected === ESSENTIAL_TOTAL && nonEssentialSelected === 0 && lives >= 2) stars = '⭐⭐⭐';
+
+        points += lives * 10;
+        points += Math.max(0, timeLeft);
+
+        finalPoints.textContent = points;
+        finalCorrect.textContent = `${essentialSelected}/${ESSENTIAL_TOTAL}`;
+        finalStars.textContent = stars;
+
+        if(lives <= 0){
+          resultTitle.textContent = '¡Ups! Inténtalo de nuevo';
+          resultSubtitle.textContent = 'Te quedaste sin vidas.';
+        } else {
+          const win = (essentialSelected >= 6 && nonEssentialSelected === 0);
+          resultTitle.textContent = win ? '¡Buen trabajo!' : 'Casi...';
+          resultSubtitle.textContent = `${reason}. Esenciales: ${essentialSelected}/${ESSENTIAL_TOTAL}, No esenciales: ${nonEssentialSelected}.`;
+        }
+
+        showScreen('results');
+      }
+
+      // Init
+      resetGame();
+    });
+  </script>
+</body>
+</html>
